@@ -6,37 +6,38 @@
   <meta name="description" content="A pentester's explanation of 68 Impacket tools on Kali Linux: command usage, protocols, permissions, authentication, and what results really mean.">
   <title>Impacket Tools in Kali Linux — Usage, Theory &amp; What Happens Behind the Commands :: offsec1337</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="../">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="../index.html">home</a></li>
-        <li><a href="../about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="../index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="../index.html">posts</a>
+      <a href="../about.html">about</a>
+      <form class="nav-search" action="../index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search posts">
+      </form>
+    </nav>
+  </header>
 
-  <div class="wrap">
-    <a class="back-link" href="../index.html">&larr; back to all posts</a>
+  <div class="layout reading">
+    <aside class="sidebar" aria-label="On this page">
+      <a class="side-back" href="../index.html">&larr; All posts</a>
+      <nav class="side-toc" id="side-toc" aria-label="Table of contents" hidden>
+        <h2 class="side-title">On this page</h2>
+      </nav>
+    </aside>
 
-    <article class="post-full">
-      <div class="date">Sep 21, 2026</div>
-      <h1>Impacket Tools in Kali Linux — Usage, Theory &amp; What Happens Behind the Commands</h1>
+    <main>
+    <a class="back-link mobile-only" href="../index.html">&larr; All posts</a>
+
+    <article class="post">
+      <header class="post-header">
+        <p class="post-meta"><time datetime="2026-09-21">Sep 21, 2026</time><span id="post-category"></span></p>
+        <h1>Impacket Tools in Kali Linux — Usage, Theory &amp; What Happens Behind the Commands</h1>
+        <ul class="post-tags" id="post-tags"></ul>
+      </header>
+
+      <nav class="toc" id="toc" aria-label="Table of contents" hidden></nav>
 
       <div class="post-body">
 <p>It is important for hacker to know what he is doing when he is doing. I call it "Situational awareness" I know theoretical knowledge might be boring but without it we just copy/paste or try random things without knowing. If you can hack but do not know why you hacked you might as well be prompt engineer.
@@ -938,12 +939,16 @@ impacket-wmipersist 'lab.example/labadmin@srv01.lab.example' remove -name LabMar
 <li><a href="https://hacktrack.io/" target="_blank" rel="noopener">Hacktrack</a></li>
 </ul>
 
+      
       </div>
     </article>
+
+    <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+    </main>
   </div>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 
-  <script src="../js/search.js"></script>
+  <script src="../js/post.js"></script>
 </body>
 </html>

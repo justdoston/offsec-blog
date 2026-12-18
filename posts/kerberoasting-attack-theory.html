@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kerberoasting Attack & Theory :: offsec1337</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="../">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="../index.html">home</a></li>
-        <li><a href="../about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="../index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="../index.html">posts</a>
+      <a href="../about.html">about</a>
+      <form class="nav-search" action="../index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search posts">
+      </form>
+    </nav>
+  </header>
 
-  <div class="wrap">
-    <a class="back-link" href="../index.html">&larr; back to all posts</a>
+  <div class="layout reading">
+    <aside class="sidebar" aria-label="On this page">
+      <a class="side-back" href="../index.html">&larr; All posts</a>
+      <nav class="side-toc" id="side-toc" aria-label="Table of contents" hidden>
+        <h2 class="side-title">On this page</h2>
+      </nav>
+    </aside>
 
-    <article class="post-full">
-      <div class="date">Aug 8, 2026</div>
-      <h1>Kerberoasting Attack & Theory</h1>
+    <main>
+    <a class="back-link mobile-only" href="../index.html">&larr; All posts</a>
+
+    <article class="post">
+      <header class="post-header">
+        <p class="post-meta"><time datetime="2026-08-08">Aug 8, 2026</time><span id="post-category"></span></p>
+        <h1>Kerberoasting Attack & Theory</h1>
+        <ul class="post-tags" id="post-tags"></ul>
+      </header>
+
+      <nav class="toc" id="toc" aria-label="Table of contents" hidden></nav>
 
       <div class="post-body">
-
         <h3>Theory behind Kerberoasting.</h3>
         <p>Before learning how to enumerate and attack, first we need to understand how kerberos authentication works.</p>
         <p>Kerberos protocol helps us to authenticate other services in network without re-entering our password again. To do that is uses tickets.</p>
@@ -117,18 +117,16 @@
           <p>https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview</p>
           <p>https://www.geeksforgeeks.org/computer-networks/kerberos/</p>
           <p>https://www.simplilearn.com/what-is-kerberos-article</p>
+      
       </div>
     </article>
+
+    <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+    </main>
   </div>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 
-  <script>
-    // If any real image fails to load (broken link, moved file, etc.), hide it instead of leaving a blank gap.
-    document.querySelectorAll('.post-body img').forEach(function (img) {
-      img.addEventListener('error', function () { img.classList.add('broken-img'); });
-    });
-  </script>
-  <script src="../js/search.js"></script>
+  <script src="../js/post.js"></script>
 </body>
 </html>

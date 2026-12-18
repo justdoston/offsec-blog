@@ -302,11 +302,11 @@ code, pre, kbd, samp, .brand, time, .post-meta, .copy-btn {
 .post-body code {
   font-family: var(--code);
   font-size: 0.88em;
-  background: #f0f0f0;
-  border: 1px solid #d9d9d9;
+  background: #d6d6d6;           /* light grey for code inside sentences (option 13B) */
+  border: 1px solid #d6d6d6;
   border-radius: 3px;
   padding: 1px 5px;
-  color: var(--text);
+  color: #1a1a1a;
 }
 .post-body pre {
   font-family: var(--code);

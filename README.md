@@ -91,6 +91,17 @@ Categories are listed in `js/categories.json`:
   used in `posts.json` but missing here still shows up, at the end, sorted alphabetically.
 - **Rename a category:** change the name here *and* in every post's `"category"` in `posts.json`.
 
+### Changing the design (CSS / JS)
+
+Pages load `css/style.css?v=20261218` and `js/*.js?v=20261218`. Browsers cache these files
+for ~10 minutes, so after editing `css/style.css`, `js/render-index.js` or `js/post.js`,
+change that number (e.g. to today's date) in every HTML file, otherwise visitors can get the
+new HTML with the old CSS/JS and the page looks broken until their cache expires:
+
+```bash
+grep -rl '?v=20261218' --include='*.html' . | xargs sed -i 's/?v=20261218/?v=NEWDATE/g'
+```
+
 ### 4. Submit your change
 
 ```bash

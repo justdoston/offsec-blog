@@ -5,42 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>offsec1337 :: pentesting &amp; hacking blog</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="index.html">home</a></li>
-        <li><a href="about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
+  <header class="site-header">
+    <a class="brand" href="index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">posts</a>
+      <a href="about.html">about</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar index-sidebar" aria-label="Browse posts">
+      <section class="side-section">
+        <h2 class="side-title">Categories</h2>
+        <ul class="side-list" id="side-cats"></ul>
+      </section>
+    </aside>
+
+    <main>
+      <div class="intro">
+        <h1>Posts</h1>
+        <p>Welcome to my blog. I do not use AI, I do not depend on AI I have my skills;</p>
       </div>
-    </div>
-  </nav>
 
-  <div class="wrap">
-    <h1 class="page-title"><span class="accent">$</span> latest_posts</h1>
-    <p class="page-subtitle">Welcome to my blog. I do not use AI, I do not depend on AI I have my skills;</p>
+      <div class="controls">
+        <div class="search-row">
+          <input type="search" id="q" class="search-box" placeholder="Search posts…" autocomplete="off" aria-label="Search posts">
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A–Z</option>
+              <option value="za">Title Z–A</option>
+            </select>
+          </label>
+        </div>
+        <p class="result-count" id="count" aria-live="polite"></p>
+      </div>
 
-    <div id="empty-state" class="empty-state" style="display:none;">// no posts published yet. check back soon.</div>
-    <div class="post-grid" id="post-grid"></div>
+      <div id="list"></div>
+    </main>
   </div>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 
   <script src="js/render-index.js"></script>
-  <script src="js/search.js"></script>
 </body>
 </html>

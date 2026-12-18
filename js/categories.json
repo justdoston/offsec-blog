@@ -1,0 +1,9 @@
+{
+  "defaultSort": "newest",
+  "categories": [
+    { "name": "Active Directory", "sort": "newest" },
+    { "name": "Linux", "sort": "newest" },
+    { "name": "Vulnerability Research", "sort": "newest" },
+    { "name": "Web", "sort": "newest" }
+  ]
+}

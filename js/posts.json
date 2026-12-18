@@ -3,30 +3,40 @@
     "title": "Kerberoasting Attack & Theory",
     "excerpt": "Theory behind Kerberoasting - how Kerberos authentication works, and how disabled Pre-Authentication can be abused via AS-REP Roasting.",
     "slug": "kerberoasting-attack-theory",
-    "date": "2026-08-08"
+    "date": "2026-08-08",
+    "category": "Active Directory",
+    "tags": ["kerberos", "kerberoasting", "as-rep roasting"]
   },
   {
     "title": "Web enumeration cheat sheet",
     "excerpt": "Cheat sheet for web",
     "slug": "web-enumeration-cheat-sheet",
-    "date": "2026-08-18"
+    "date": "2026-08-18",
+    "category": "Web",
+    "tags": ["enumeration", "recon", "cheat sheet"]
   },
   {
     "title": "Jailbreaking",
     "excerpt": "Docker & Rbash escape, jailbreaking, docker abuse",
     "slug": "jailbreaking",
-    "date": "2026-08-22"
+    "date": "2026-08-22",
+    "category": "Linux",
+    "tags": ["docker", "rbash", "privilege escalation"]
   },
   {
     "title": "Impacket usage",
     "excerpt": "Theory behind impacket tools",
     "slug": "impacket-tools-usage-and-theory",
-    "date": "2026-09-21"
+    "date": "2026-09-21",
+    "category": "Active Directory",
+    "tags": ["impacket", "kerberos", "smb", "ntlm"]
   },
   {
     "title": "CVE-2026-111796-PoC",
     "excerpt": "PoC for my 0-day",
     "slug": "CVE-2026-111796-PoC",
-    "date": "2026-10-17"
+    "date": "2026-10-17",
+    "category": "Vulnerability Research",
+    "tags": ["cve", "xss", "spip"]
   }
 ]

@@ -5,52 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web enumeration cheat sheet</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="../">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="../index.html">home</a></li>
-        <li><a href="../about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="../index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="../index.html">posts</a>
+      <a href="../about.html">about</a>
+      <form class="nav-search" action="../index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search posts">
+      </form>
+    </nav>
+  </header>
 
-  <div class="wrap">
-    <a class="back-link" href="../index.html">&larr; back to all posts</a>
+  <div class="layout reading">
+    <aside class="sidebar" aria-label="On this page">
+      <a class="side-back" href="../index.html">&larr; All posts</a>
+      <nav class="side-toc" id="side-toc" aria-label="Table of contents" hidden>
+        <h2 class="side-title">On this page</h2>
+      </nav>
+    </aside>
 
-    <article class="post-full">
-      <div class="date">AUG 18, 2026</div>
-      <h1>Web enumeration cheat sheet</h1>
+    <main>
+    <a class="back-link mobile-only" href="../index.html">&larr; All posts</a>
+
+    <article class="post">
+      <header class="post-header">
+        <p class="post-meta"><time datetime="2026-08-18">Aug 18, 2026</time><span id="post-category"></span></p>
+        <h1>Web enumeration cheat sheet</h1>
+        <ul class="post-tags" id="post-tags"></ul>
+      </header>
+
+      <nav class="toc" id="toc" aria-label="Table of contents" hidden></nav>
 
       <div class="post-body">
-
-        <!-- HTML tags examples:
-             <p>...</p>                 - normal paragraph
-             <h2>...</h2> / <h3>...</h3> - section headings
-             <ul><li>...</li></ul>       - bullet list
-             <ol><li>...</li></ol>       - numbered list
-             <blockquote>...</blockquote> - highlighted quote/callout
-             <pre><code>...</code></pre> - monospace code block
-             <img src="../img/posts/filename.png" alt="..."> - image
-                (put image files in the img/posts/ folder first)
-                <a href="https://github.com/fortra/impacket" target="_blank" rel="noopener">Impacket</a>
-        -->
-
         <h1>Directory brute forcing</h1>
         <h3>Directory brute forcing with gobuster</h3>
         <pre><code># Basic directory scan:
@@ -335,14 +323,14 @@ curl http://target.com/sitemap.xml
 curl http://target.com/sitemap_index.xml
 
 # Parse sitemap:
-curl http://target.com/sitemap.xml | grep -oP '<loc>K[^<]*'
+curl http://target.com/sitemap.xml | grep -oP '&lt;loc&gt;K[^<]*'
 
 # Check for multiple sitemaps:
 curl http://target.com/sitemap1.xml
 curl http://target.com/sitemap2.xml
 
 # Extract all URLs:
-curl http://target.com/sitemap.xml | xmllint --format - | grep -oP '<loc>K[^<]*'
+curl http://target.com/sitemap.xml | xmllint --format - | grep -oP '&lt;loc&gt;K[^<]*'
 
 # Save for analysis:
 curl http://target.com/sitemap.xml > sitemap.xml
@@ -361,7 +349,7 @@ curl http://target.com/sitemap.xml > sitemap.xml
 grep -i "disallow:" robots.txt | cut -d' ' -f2
 
 # Extract URLs from sitemap:
-grep -oP '<loc>K[^<]*' sitemap.xml
+grep -oP '&lt;loc&gt;K[^<]*' sitemap.xml
 
 # Compare:
 # - Paths in sitemap but disallowed in robots.txt
@@ -369,7 +357,7 @@ grep -oP '<loc>K[^<]*' sitemap.xml
 # - Missing paths
 
 # Test each path:
-for path in $(grep -oP '<loc>K[^<]*' sitemap.xml); do
+for path in $(grep -oP '&lt;loc&gt;K[^<]*' sitemap.xml); do
     curl -I "$path"
 done</code></pre>
 <h3>Check for additional sitemaps</h3>
@@ -399,7 +387,7 @@ curl http://www.target.com/sitemap.xml
 curl http://blog.target.com/sitemap.xml</code></pre>
 <h3>Extract and enumerate discovered path</h3>
 <pre><code># Extract URLs from sitemap:
-curl http://target.com/sitemap.xml | grep -oP '<loc>K[^<]*' > urls.txt
+curl http://target.com/sitemap.xml | grep -oP '&lt;loc&gt;K[^<]*' > urls.txt
 
 # Test each URL:
 while IFS= read -r url; do
@@ -416,7 +404,7 @@ for url in $(cat urls.txt); do
 done
 
 # Save results:
-curl http://target.com/sitemap.xml | grep -oP '<loc>K[^<]*' | while read url; do
+curl http://target.com/sitemap.xml | grep -oP '&lt;loc&gt;K[^<]*' | while read url; do
     echo "$url" >> discovered_urls.txt
 done</code></pre>
 <h1>Technology identification</h1>
@@ -748,18 +736,16 @@ curl http://target.com/error.log
 # Check for source maps:
 curl http://target.com/js/app.js.map</code></pre>
 <p>Credit: </p><a href="https://hacktrack.io" target="_blank" rel="noopener">hacktrack.io</a>
+      
       </div>
     </article>
+
+    <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+    </main>
   </div>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 
-  <script>
-    document.querySelectorAll('.post-body img').forEach(function (img) {
-      img.addEventListener('error', function () { img.classList.add('broken-img'); });
-    });
-  </script>
-
-  <script src="../js/search.js"></script>
+  <script src="../js/post.js"></script>
 </body>
 </html>

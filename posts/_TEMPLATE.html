@@ -2,68 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!--
+    NEW POST CHECKLIST (full guide: README.md)
+    1. Copy this file to posts/your-post-slug.html   (lowercase, dashes, no spaces)
+    2. Replace the 3 "YOUR POST TITLE HERE" / date placeholders below and write the post
+    3. Add an entry to js/posts.json with the SAME slug, plus title, excerpt, date, category, tags
+    4. New category?  Add it to js/categories.json to set its sidebar position and default sort
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YOUR POST TITLE HERE :: offsec1337</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="../">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="../index.html">home</a></li>
-        <li><a href="../about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="../index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="../index.html">posts</a>
+      <a href="../about.html">about</a>
+      <form class="nav-search" action="../index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search posts">
+      </form>
+    </nav>
+  </header>
 
-  <div class="wrap">
-    <a class="back-link" href="../index.html">&larr; back to all posts</a>
+  <div class="layout reading">
+    <aside class="sidebar" aria-label="On this page">
+      <a class="side-back" href="../index.html">&larr; All posts</a>
+      <nav class="side-toc" id="side-toc" aria-label="Table of contents" hidden>
+        <h2 class="side-title">On this page</h2>
+      </nav>
+    </aside>
 
-    <article class="post-full">
-      <div class="date">Month DD, YYYY</div>
-      <h1>YOUR POST TITLE HERE</h1>
+    <main>
+    <a class="back-link mobile-only" href="../index.html">&larr; All posts</a>
+
+    <article class="post">
+      <header class="post-header">
+        <p class="post-meta"><time datetime="YYYY-MM-DD">Month DD, YYYY</time><span id="post-category"></span></p>
+        <h1>YOUR POST TITLE HERE</h1>
+        <ul class="post-tags" id="post-tags"></ul>
+      </header>
+
+      <nav class="toc" id="toc" aria-label="Table of contents" hidden></nav>
 
       <div class="post-body">
-
         <!-- Write your post below using plain HTML tags:
-             <p>...</p>                 - normal paragraph
-             <h2>...</h2> / <h3>...</h3> - section headings
-             <ul><li>...</li></ul>       - bullet list
-             <ol><li>...</li></ol>       - numbered list
+             <p>...</p>                   - normal paragraph
+             <h2>...</h2> / <h3>...</h3>  - section headings (they build the "On this page" sidebar)
+             <ul><li>...</li></ul>        - bullet list
+             <ol><li>...</li></ol>        - numbered list
              <blockquote>...</blockquote> - highlighted quote/callout
-             <pre><code>...</code></pre> - monospace code block
-             <img src="../img/posts/filename.png" alt="..."> - image
-                (put image files in the img/posts/ folder first)
-                <a href="https://github.com/fortra/impacket" target="_blank" rel="noopener">Impacket</a>
+             <pre><code>...</code></pre>  - code block (write < as &lt; and > as &gt; inside it)
+             <img src="image.png" alt="..."> - image (put the file next to this post in posts/)
+             <a href="https://example.com" target="_blank" rel="noopener">link</a>
+             Category and tags are NOT set here - they come from js/posts.json.
         -->
 
         <p>Start writing here...</p>
-
       </div>
     </article>
+
+    <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+    </main>
   </div>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 
-  <script>
-    document.querySelectorAll('.post-body img').forEach(function (img) {
-      img.addEventListener('error', function () { img.classList.add('broken-img'); });
-    });
-  </script>
-  <script src="../js/search.js"></script>
+  <script src="../js/post.js"></script>
 </body>
 </html>

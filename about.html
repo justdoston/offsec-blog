@@ -5,39 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>about :: offsec1337</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-base="">
-  <nav class="topnav">
-    <div class="brand"><span class="accent">offsec</span>1337<span class="caret">_</span></div>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="index.html">home</a></li>
-        <li><a href="about.html">about</a></li>
-      </ul>
-      <div class="nav-search" id="nav-search">
-        <button class="search-toggle" id="search-toggle" aria-label="Search posts" title="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg>
-        </button>
-        <div class="search-panel" id="search-panel">
-          <input type="text" id="search-input" placeholder="search posts..." autocomplete="off">
-          <div class="search-results" id="search-results">
-            <div class="search-hint">// start typing to search posts</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="index.html">offsec1337</a>
+    <nav class="site-nav">
+      <a href="index.html">posts</a>
+      <a href="about.html" aria-current="page">about</a>
+      <form class="nav-search" action="index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search posts">
+      </form>
+    </nav>
+  </header>
 
-  <div class="wrap about-wrap">
+  <main class="page post-page">
     <div class="about-header">
-      <div class="avatar-circle">
-        <img src="avatar.jpg" alt="profile photo">
-      </div>
-      <div class="about-heading">
-        <h1 class="page-title"><span class="accent">$</span> Doston Abdullayev</h1>
-        <p class="page-subtitle" style="margin-bottom:0;">Offensive Security Researcher | OSCP+ | OSCP | Penetration Tester | Cyber Security Instructor | Author of offsec1337</p>
+      <img class="avatar" src="avatar.jpg" alt="profile photo">
+      <div>
+        <h1>Doston Abdullayev</h1>
+        <p>Offensive Security Researcher | OSCP+ | OSCP | Penetration Tester | Cyber Security Instructor | Author of offsec1337</p>
       </div>
     </div>
 
@@ -51,7 +37,6 @@
     </div>
 
     <div class="social-row">
-      <!-- Replace href="#" below with your real profile URLs -->
       <a href="https://www.instagram.com/doston_0410/" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
       </a>
@@ -65,10 +50,8 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.15 1.45-2.15 2.94v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
       </a>
     </div>
-  </div>
+  </main>
 
-  <div class="footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</div>
-
-  <script src="js/search.js"></script>
+  <footer class="site-footer">offsec1337 &copy; 2026 &mdash; stay legal, hack responsibly.</footer>
 </body>
 </html>
